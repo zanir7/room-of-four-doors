@@ -2,34 +2,37 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>The Room of Four Doors</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
   body {
     background: #0a0a0f;
     color: #e8e6e1;
     font-family: Georgia, serif;
     min-height: 100vh;
+    min-height: 100dvh;
     overflow: hidden;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    padding: 2vh 2vw;
   }
   h1 {
-    font-size: 1rem;
+    font-size: clamp(0.7rem, 2.2vw, 1rem);
     letter-spacing: 0.45em;
     text-transform: uppercase;
     color: #7a7a7a;
-    margin-bottom: 3rem;
+    margin-bottom: 4vh;
     text-align: center;
   }
   .room {
     position: relative;
-    width: min(90vw, 720px);
-    height: min(60vh, 420px);
-    background: radial-gradient(circle at 50% 85%, #2a2a35 0%, #121218 100%);
+    width: min(92vw, 760px);
+    height: min(58vh, 440px);
+    background: radial-gradient(circle at 50% 88%, #2a2a35 0%, #121218 100%);
     border-radius: 14px 14px 0 0;
     box-shadow: inset 0 50px 90px rgba(0,0,0,0.65);
   }
@@ -46,8 +49,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    touch-action: manipulation;
   }
-  .door:hover {
+  .door:hover, .door:active {
     background: #282835;
     border-color: #c9a227;
     transform: scaleY(1.04);
@@ -59,56 +63,73 @@
   .label {
     writing-mode: vertical-rl;
     transform: rotate(180deg);
-    font-size: 0.8rem;
-    letter-spacing: 0.35em;
+    font-size: clamp(0.65rem, 1.6vw, 0.85rem);
+    letter-spacing: 0.3em;
     color: #b0b0b0;
+    text-align: center;
   }
   .door.open .label { color: #0a0a0f; }
   #roomText {
-    margin-top: 2.5rem;
-    width: min(90vw, 640px);
+    margin-top: 3vh;
+    width: min(92vw, 680px);
     text-align: center;
-    font-size: 1.05rem;
+    font-size: clamp(0.95rem, 2.4vw, 1.15rem);
     line-height: 1.8;
     color: #cfcfcf;
-    min-height: 6rem;
+    min-height: 7rem;
     opacity: 0;
-    transition: opacity 1s;
+    transform: translateY(12px);
+    transition: opacity 1s ease, transform 1s ease;
   }
-  #roomText.show { opacity: 1; }
+  #roomText.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
   .sub {
-    margin-top: 2rem;
-    font-size: 0.75rem;
+    margin-top: 2vh;
+    font-size: 0.7rem;
     letter-spacing: 0.3em;
     color: #555;
     text-transform: uppercase;
+  }
+  @media (orientation: portrait) {
+    .room { height: min(42vh, 360px); }
+    h1 { margin-bottom: 3vh; }
   }
 </style>
 </head>
 <body>
 <h1>The Room of Four Doors</h1>
 <div class="room">
-  <div class="door" style="left:5%" onclick="pick(this,'technology')"><span class="label">TECHNOLOGY</span></div>
-  <div class="door" style="left:30%" onclick="pick(this,'infrastructure')"><span class="label">INFRASTRUC&shy;TURE</span></div>
-  <div class="door" style="left:55%" onclick="pick(this,'manifestation')"><span class="label">MANIFESTA&shy;TION</span></div>
-  <div class="door" style="left:80%" onclick="pick(this,'code')"><span class="label">CODE</span></div>
+  <div class="door" style="left:5%" data-door="technology"><span class="label">TECHNOLOGY</span></div>
+  <div class="door" style="left:30%" data-door="infrastructure"><span class="label">INFRASTRUC&shy;TURE</span></div>
+  <div class="door" style="left:55%" data-door="manifestation"><span class="label">MANIFESTA&shy;TION</span></div>
+  <div class="door" style="left:80%" data-door="code"><span class="label">CODE</span></div>
 </div>
 <div id="roomText"></div>
 <div class="sub">made with love</div>
 <script>
-function pick(el, name) {
+const lines = {
+  technology: 'You walk in through the glow of screens. Everything here is possible. The question is only what you choose to build.',
+  infrastructure: 'You walk in through the load-bearing walls. Nobody sees them. They hold up every room you have ever stood in.',
+  manifestation: 'You walk in through intention. The room was always here. You just had to claim it.',
+  code: 'You walk in through the logic. Every line is a decision. Every decision is a door.'
+);
+function pick(el) {
+  const name = el.getAttribute('data-door);
   document.querySelectorAll('.door').forEach(d => d.classList.remove('open'));
   el.classList.add('open);
   const t = document.getElementById('roomText);
-  const lines = {
-    technology: 'You walk in through the glow of screens. Everything here is possible. The question is only what you choose to build.',
-    infrastructure: 'You walk in through the load-bearing walls. Nobody sees them. They hold up every room you have ever stood in.',
-    manifestation: 'You walk in through intention. The room was always here. You just had to claim it.',
-    code: 'You walk in through the logic. Every line is a decision. Every decision is a door.'
-  };
-  t.innerText = lines[name];
-  t.classList.add('show);
+  t.classList.remove('show);
+  setTimeout(() => {
+    t.innerText = lines[name];
+    t.classList.add('show);
+  }, 180);
 }
+document.querySelectorAll('.door').forEach(d => {
+  d.addEventListener('click', () => pick(d));
+  d.addEventListener('touchend', (e) => { e.preventDefault(); pick(d); }, {passive: false});
+});
 </script>
 </body>
 </html>
