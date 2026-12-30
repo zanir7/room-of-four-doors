@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Room of Four Doors</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0a0a0f;
+    color: #e8e6e1;
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  h1 {
+    font-size: 1rem;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: #7a7a7a;
+    margin-bottom: 3rem;
+    text-align: center;
+  }
+  .room {
+    position: relative;
+    width: min(90vw, 720px);
+    height: min(60vh, 420px);
+    background: radial-gradient(circle at 50% 85%, #2a2a35 0%, #121218 100%);
+    border-radius: 14px 14px 0 0;
+    box-shadow: inset 0 50px 90px rgba(0,0,0,0.65);
+  }
+  .door {
+    position: absolute;
+    bottom: 0;
+    width: 17%;
+    height: 70%;
+    background: #1a1a22;
+    border: 3px solid #4a4a5a;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+    transition: all 0.45s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .door:hover {
+    background: #282835;
+    border-color: #c9a227;
+    transform: scaleY(1.04);
+  }
+  .door.open {
+    background: linear-gradient(180deg, #c9a227 0%, #8a7020 100%);
+    border-color: #c9a227;
+  }
+  .label {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 0.8rem;
+    letter-spacing: 0.35em;
+    color: #b0b0b0;
+  }
+  .door.open .label { color: #0a0a0f; }
+  #roomText {
+    margin-top: 2.5rem;
+    width: min(90vw, 640px);
+    text-align: center;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #cfcfcf;
+    min-height: 6rem;
+    opacity: 0;
+    transition: opacity 1s;
+  }
+  #roomText.show { opacity: 1; }
+  .sub {
+    margin-top: 2rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: #555;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<h1>The Room of Four Doors</h1>
+<div class="room">
+  <div class="door" style="left:5%" onclick="pick(this,'technology')"><span class="label">TECHNOLOGY</span></div>
+  <div class="door" style="left:30%" onclick="pick(this,'infrastructure')"><span class="label">INFRASTRUC&shy;TURE</span></div>
+  <div class="door" style="left:55%" onclick="pick(this,'manifestation')"><span class="label">MANIFESTA&shy;TION</span></div>
+  <div class="door" style="left:80%" onclick="pick(this,'code')"><span class="label">CODE</span></div>
+</div>
+<div id="roomText"></div>
+<div class="sub">made with love</div>
+<script>
+function pick(el, name) {
+  document.querySelectorAll('.door').forEach(d => d.classList.remove('open'));
+  el.classList.add('open);
+  const t = document.getElementById('roomText);
+  const lines = {
+    technology: 'You walk in through the glow of screens. Everything here is possible. The question is only what you choose to build.',
+    infrastructure: 'You walk in through the load-bearing walls. Nobody sees them. They hold up every room you have ever stood in.',
+    manifestation: 'You walk in through intention. The room was always here. You just had to claim it.',
+    code: 'You walk in through the logic. Every line is a decision. Every decision is a door.'
+  };
+  t.innerText = lines[name];
+  t.classList.add('show);
+}
+</script>
+</body>
+</html>
